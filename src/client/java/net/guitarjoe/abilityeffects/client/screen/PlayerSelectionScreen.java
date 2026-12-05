@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.guitarjoe.abilityeffects.packets.packet.RequestPlayerCoordsPayloadC2S;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.chat.Component;
@@ -32,14 +33,14 @@ public class PlayerSelectionScreen extends Screen {
             this.onlinePlayers.addAll(this.minecraft.getConnection().getOnlinePlayers());
         }
 
-        this.addRenderableOnly(new net.minecraft.client.gui.components.StringWidget(
+        this.addRenderableOnly(new StringWidget(
                 this.width / 2 - 100, 20, 200, 20,
                 this.title,
                 this.font
         ));
 
         if (this.onlinePlayers.isEmpty()) {
-            net.minecraft.client.gui.components.StringWidget noPlayersWidget = new net.minecraft.client.gui.components.StringWidget(
+            StringWidget noPlayersWidget = new StringWidget(
                     this.width / 2 - 100, this.height / 2, 200, 20,
                     Component.translatable("playerselectionscreen.abilityeffects.no_players_online"),
                     this.font
@@ -104,11 +105,6 @@ public class PlayerSelectionScreen extends Screen {
         ClientPlayNetworking.send(new RequestPlayerCoordsPayloadC2S(selectedPlayer.getProfile()));
 
         this.minecraft.setScreen(null);
-    }
-
-    @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
     }
 
     @Override

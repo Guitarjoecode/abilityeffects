@@ -50,7 +50,6 @@ public abstract class ServerPlayerMixin {
                     int nextValue = Math.min(maxAllowed, currentCrafted + count);
                     savedData.map.put(id, nextValue);
                     savedData.setDirty();
-                    System.out.println("Crafting registriert für: " + id + " | Neuer synchronisierter Wert: " + nextValue);
 
                     AbilityEffects.syncTimesCrafted(this.level(), savedData);
                 }
