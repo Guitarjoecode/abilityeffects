@@ -7,8 +7,6 @@
     "CrafterBlockMixin",
     "crafting.CraftingBookCategoryMixin",
     "crafting.CraftingRecipeMixin",
-    "crafting.CraftingRecipeMixin",
-    "crafting.RecipeCategoryMixin",
     "entity.EntityMixin",
     "entity.LivingEntityMixin",
     "entity.ServerPlayerMixin",
