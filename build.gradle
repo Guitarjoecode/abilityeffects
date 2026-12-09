@@ -24,6 +24,13 @@ fabricApi {
 		client = true
 		modId = "abilityeffects"
 	}
+	configureTests {
+		createSourceSet = true
+		modId = "ability-effects-test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
 }
 
 dependencies {
