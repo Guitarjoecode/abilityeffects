@@ -4,6 +4,7 @@ import net.guitarjoe.abilityeffects.ability.Ability;
 import net.guitarjoe.abilityeffects.attachment.handler.AbilityHandler;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -37,7 +38,7 @@ public class UseItemCallback {
                         player.setItemInHand(interactionHand, new ItemStack(Items.GLASS_BOTTLE));
                     } else {
                         if (!player.getInventory().add(new ItemStack(Items.GLASS_BOTTLE))) {
-                            player.drop(new ItemStack(Items.GLASS_BOTTLE), false);
+                            player.drop(new ItemStack(Items.GLASS_BOTTLE), false, Prediction.SERVER_ONLY);
                         }
                     }
                 }

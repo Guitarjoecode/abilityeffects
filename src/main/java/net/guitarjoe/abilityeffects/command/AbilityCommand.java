@@ -13,9 +13,11 @@ import net.guitarjoe.abilityeffects.packets.packet.OpenCraftableScreenPayloadS2C
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -67,7 +69,7 @@ public class AbilityCommand {
         boolean itemAdded = player.getInventory().add(abilityItem);
 
         if (!itemAdded) {
-            ItemEntity itemEntity = player.drop(abilityItem, false);
+            ItemEntity itemEntity = player.drop(abilityItem, false, Prediction.SERVER_ONLY);
             if (itemEntity != null) {
                 itemEntity.setDefaultPickUpDelay();
             }
@@ -118,7 +120,7 @@ public class AbilityCommand {
 
             int maxLimit = 0;
             for (Map.Entry<Item, Integer> entry : AbilityEffects.maxTimesCrafted.entrySet()) {
-                if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(entry.getKey()).toString().equals(itemKey)) {
+                if (BuiltInRegistries.ITEM.getKey(entry.getKey()).toString().equals(itemKey)) {
                     maxLimit = entry.getValue();
                     break;
                 }

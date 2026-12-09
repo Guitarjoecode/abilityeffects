@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "abilityeffects:wither_ability_item"
+        "recipes": "abilityeffects:wither_ability_item"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -66,7 +66,7 @@ public class SpecialAbilityAttributeHandler {
 
         double boostStrength = 5.0;
         player.setDeltaMovement(lookAngle.x * boostStrength, 0.2, lookAngle.z * boostStrength);
-        player.hurtMarked = true;
+        player.syncVelocity = true;
 
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.LUNGE_1, SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -120,7 +120,7 @@ public class SpecialAbilityAttributeHandler {
     private static void executeFeatherFallingSpecialEffect(ServerPlayer player) {
         double boostStrength = 5.0;
         player.setDeltaMovement(0, boostStrength, 0);
-        player.hurtMarked = true;
+        player.syncVelocity = true;
 
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, 1.0F, 1.0F);

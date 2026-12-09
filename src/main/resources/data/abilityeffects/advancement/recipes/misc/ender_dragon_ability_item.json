@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "abilityeffects:ender_dragon_ability_item"
+        "recipes": "abilityeffects:ender_dragon_ability_item"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

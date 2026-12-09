@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "abilityeffects:warden_ability_item"
+        "recipes": "abilityeffects:warden_ability_item"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
