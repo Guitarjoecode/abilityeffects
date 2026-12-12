@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "abilityeffects:strength_ability_item"
+        "recipe": "abilityeffects:strength_ability_item"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

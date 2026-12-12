@@ -66,7 +66,7 @@ public class SpecialAbilityAttributeHandler {
 
         double boostStrength = 5.0;
         player.setDeltaMovement(lookAngle.x * boostStrength, 0.2, lookAngle.z * boostStrength);
-        player.syncVelocity = true;
+        player.hurtMarked = true;
 
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.LUNGE_1, SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -120,7 +120,7 @@ public class SpecialAbilityAttributeHandler {
     private static void executeFeatherFallingSpecialEffect(ServerPlayer player) {
         double boostStrength = 5.0;
         player.setDeltaMovement(0, boostStrength, 0);
-        player.syncVelocity = true;
+        player.hurtMarked = true;
 
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -165,7 +165,7 @@ public class SpecialAbilityAttributeHandler {
 
             double dX = target.getX() - player.getX();
             double dZ = target.getZ() - player.getZ();
-            target.knockback(0.5D, -dX, -dZ, player.damageSources().playerAttack(player), 0.4F);
+            target.knockback(0.5D, -dX, -dZ);
 
             double distanceToTarget = startPos.distanceTo(target.getEyePosition());
             for (int i = 1; i < (int) distanceToTarget; i++) {
@@ -203,7 +203,7 @@ public class SpecialAbilityAttributeHandler {
         double lateralZ = lookX * 0.4;
 
         for (int i = 0; i < 4; i++) {
-            WitherSkull skull = new WitherSkull(EntityTypes.WITHER_SKULL, serverLevel) {
+            WitherSkull skull = new WitherSkull(EntityType.WITHER_SKULL, serverLevel) {
                 @Override
                 public void tick() {
                     super.tick();

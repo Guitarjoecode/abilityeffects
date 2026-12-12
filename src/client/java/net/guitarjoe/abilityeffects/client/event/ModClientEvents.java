@@ -9,7 +9,7 @@ import net.guitarjoe.abilityeffects.client.screen.PlayerSelectionScreen;
 import net.guitarjoe.abilityeffects.packets.packet.AbilityPayloadC2S;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -32,7 +32,7 @@ public class ModClientEvents {
         }
     }
 
-    public static void addAbilityHudElement(GuiGraphicsExtractor guiGraphicsExtractor, DeltaTracker tracker) {
+    public static void addAbilityHudElement(GuiGraphics guiGraphics, DeltaTracker tracker) {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null) return;
 
@@ -41,7 +41,7 @@ public class ModClientEvents {
 
         if (activeAbilities.isEmpty()) return;
 
-        guiGraphicsExtractor.pose().pushMatrix();
+        guiGraphics.pose().pushMatrix();
 
         int x = client.getWindow().getGuiScaledWidth() / 2;
         int y = client.getWindow().getGuiScaledHeight();
@@ -70,7 +70,7 @@ public class ModClientEvents {
             itemStack = new ItemStack(item);
 
             if (!itemStack.isEmpty()) {
-                guiGraphicsExtractor.item(itemStack, currentX, currentY);
+                guiGraphics.renderItem(itemStack, currentX, currentY);
 
                 int baseCooldown = cooldowns.getOrDefault(ability, 0);
 
@@ -86,18 +86,18 @@ public class ModClientEvents {
 
                     int startY = currentY + (16 - pixelHeight);
 
-                    guiGraphicsExtractor.fill(currentX, startY, currentX + 16, currentY + 16, 0xBF000000);
+                    guiGraphics.fill(currentX, startY, currentX + 16, currentY + 16, 0xBF000000);
                 } else {
                     visualClientTicks.remove(ability);
-                    guiGraphicsExtractor.itemDecorations(client.font, itemStack, currentX, currentY);
+                    guiGraphics.renderItemDecorations(client.font, itemStack, currentX, currentY);
                 }
             } else {
-                guiGraphicsExtractor.itemDecorations(client.font, itemStack, currentX, currentY);
+                guiGraphics.renderItemDecorations(client.font, itemStack, currentX, currentY);
             }
 
             index++;
         }
-        guiGraphicsExtractor.pose().popMatrix();
+        guiGraphics.pose().popMatrix();
     }
 
     private static void handleAbilityActivation(Minecraft client, int slotIndex) {
@@ -114,7 +114,7 @@ public class ModClientEvents {
             if (currentCooldown > 0) {
                 return;
             }
-            client.gui.setScreen(new PlayerSelectionScreen(client.gui.screen()));
+            client.setScreen(new PlayerSelectionScreen(client.screen));
         } else {
             ClientPlayNetworking.send(new AbilityPayloadC2S(slotIndex));
         }

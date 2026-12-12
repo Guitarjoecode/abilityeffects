@@ -17,7 +17,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -69,7 +68,7 @@ public class AbilityCommand {
         boolean itemAdded = player.getInventory().add(abilityItem);
 
         if (!itemAdded) {
-            ItemEntity itemEntity = player.drop(abilityItem, false, Prediction.SERVER_ONLY);
+            ItemEntity itemEntity = player.drop(abilityItem, false);
             if (itemEntity != null) {
                 itemEntity.setDefaultPickUpDelay();
             }

@@ -16,7 +16,7 @@ import net.minecraft.resources.Identifier;
 public class AbilityEffectsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		ClientBoundPackets.registerPackets(PayloadTypeRegistry.serverboundPlay());
+		ClientBoundPackets.registerPackets(PayloadTypeRegistry.playC2S());
 
 		KeyMappings.register();
 

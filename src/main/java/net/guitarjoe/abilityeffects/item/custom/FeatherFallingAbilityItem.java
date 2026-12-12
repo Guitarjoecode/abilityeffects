@@ -4,6 +4,7 @@ import net.guitarjoe.abilityeffects.ability.Ability;
 import net.guitarjoe.abilityeffects.attachment.handler.AbilityHandler;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -33,7 +34,7 @@ public class FeatherFallingAbilityItem extends Item {
                     return InteractionResult.FAIL;
                 }
             } else {
-                player.sendSystemMessage(Component.translatable("ability.abilityeffects.already_have"));
+                ((ServerPlayer) player).sendSystemMessage(Component.translatable("ability.abilityeffects.already_have"));
                 return InteractionResult.PASS;
             }
         }

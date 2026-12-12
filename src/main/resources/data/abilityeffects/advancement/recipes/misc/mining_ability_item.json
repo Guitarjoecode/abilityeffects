@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "abilityeffects:mining_ability_item"
+        "recipe": "abilityeffects:mining_ability_item"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

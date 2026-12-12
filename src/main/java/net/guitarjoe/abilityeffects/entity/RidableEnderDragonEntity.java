@@ -1,5 +1,6 @@
 package net.guitarjoe.abilityeffects.entity;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,6 +25,15 @@ public class RidableEnderDragonEntity extends EnderDragon {
     @Override
     protected boolean canAddPassenger(Entity passenger) {
         return this.getPassengers().isEmpty();
+    }
+
+    @Override
+    protected boolean canRide(Entity entity) {
+        if (entity instanceof Player) {
+            return true;
+        }
+
+        return super.canRide(entity);
     }
 
     @Nullable
@@ -101,7 +111,7 @@ public class RidableEnderDragonEntity extends EnderDragon {
         }
 
         if (!this.level().isClientSide()) {
-            this.updateFluidInteraction();
+            this.updateInWaterStateAndDoFluidPushing();
         }
     }
 

@@ -20,7 +20,7 @@ public class AbilityHandler {
 
         if (activate) {
             if (!updated.contains(ability) && updated.size() >= 2) {
-                player.sendSystemMessage(Component.translatable("ability.abilityeffects.max"));
+                ((ServerPlayer) player).sendSystemMessage(Component.translatable("ability.abilityeffects.max"));
                 return false;
             }
             updated.add(ability);

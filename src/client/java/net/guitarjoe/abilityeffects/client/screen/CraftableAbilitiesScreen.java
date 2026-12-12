@@ -1,7 +1,7 @@
 package net.guitarjoe.abilityeffects.client.screen;
 
 import net.guitarjoe.abilityeffects.AbilityEffects;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
@@ -90,8 +90,8 @@ public class CraftableAbilitiesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void render(@NonNull GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+        super.render(graphics, mouseX, mouseY, delta);
 
         int startY = 47;
         int spacing = 24;
@@ -106,7 +106,7 @@ public class CraftableAbilitiesScreen extends Screen {
             int iconX = this.width / 2 - 118;
             int iconY = startY + (i * spacing);
 
-            graphics.item(visualStack, iconX, iconY);
+            graphics.renderItem(visualStack, iconX, iconY);
         }
     }
 

@@ -23,6 +23,10 @@ import java.util.function.Function;
 
 public class AbilityItems {
     public static final List<Item> ALL_ABILITY_ITEMS = new ArrayList<>();
+    public static final TagKey<DamageType> IMMUNE_DAMAGE_TYPES = TagKey.create(
+            Registries.DAMAGE_TYPE,
+            Identifier.fromNamespaceAndPath(AbilityEffects.MOD_ID, "is_item_damage_type")
+    );
 
     public static final Item HEALTH_BOOST_ABILITY_ITEM = registerAbilityItem("health_boost_ability_item", HealthBoostAbilityItem::new);
     public static final Item FEATHER_FALLING_ABILITY_ITEM = registerAbilityItem("feather_falling_ability_item", FeatherFallingAbilityItem::new);
@@ -39,20 +43,12 @@ public class AbilityItems {
     public static final Item MAGNET_ITEM = registerItem("magnet_item");
 
 
-    public static final TagKey<DamageType> IMMUNE_DAMAGE_TYPES = TagKey.create(
-            Registries.DAMAGE_TYPE,
-            Identifier.fromNamespaceAndPath(AbilityEffects.MOD_ID, "is_item_damage_type")
-    );
-
     private static Item.Properties AbilityProperties(Item.Properties properties) {
         return properties
                 .stacksTo(1)
                 .rarity(Rarity.RARE)
                 .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
-                .delayedComponent(DataComponents.DAMAGE_RESISTANT, (context) -> {
-                    Optional<HolderSet.Named<DamageType>> tagHolder = context.get(IMMUNE_DAMAGE_TYPES);
-                    return tagHolder.map(DamageResistant::new).orElseGet(() -> new DamageResistant(context.getOrThrow(DamageTypeTags.IS_FIRE)));
-                });
+                .component(DataComponents.DAMAGE_RESISTANT, new DamageResistant(IMMUNE_DAMAGE_TYPES));
     }
 
     private static Item registerAbilityItem(String name, Function<Item.Properties, Item> function) {

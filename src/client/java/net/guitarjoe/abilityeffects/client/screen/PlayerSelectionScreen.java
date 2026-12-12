@@ -2,13 +2,11 @@ package net.guitarjoe.abilityeffects.client.screen;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.guitarjoe.abilityeffects.packets.packet.RequestPlayerCoordsPayloadC2S;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.chat.Component;
-import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -94,7 +92,7 @@ public class PlayerSelectionScreen extends Screen {
 
 
         this.addRenderableWidget(Button.builder(Component.translatable("screen.abilityeffects.close"), button -> {
-                    this.minecraft.gui.setScreen(this.previousScreen);
+                    this.minecraft.setScreen(this.previousScreen);
                 })
                 .bounds(this.width / 2 - 100, this.height - 30, 200, 20)
                 .build());
@@ -104,7 +102,7 @@ public class PlayerSelectionScreen extends Screen {
     private void onPlayerSelected(PlayerInfo selectedPlayer) {
         ClientPlayNetworking.send(new RequestPlayerCoordsPayloadC2S(selectedPlayer.getProfile()));
 
-        this.minecraft.gui.setScreen(null);
+        this.minecraft.setScreen(null);
     }
 
     @Override

@@ -1,7 +1,7 @@
 package net.guitarjoe.abilityeffects.client.keybind;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.guitarjoe.abilityeffects.AbilityEffects;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
@@ -13,20 +13,20 @@ public class KeyMappings {
 
     public static final KeyMapping SPECIAL_ABILITY_KEYBIND_1 = new KeyMapping(
             "key.abilityeffects.special_ability_key_1",
-            InputConstants.Type.KEYBOARD,
+            InputConstants.Type.KEYSYM,
             InputConstants.KEY_Y,
             ABILITY_CATEGORY
     );
 
     public static final KeyMapping SPECIAL_ABILITY_KEYBIND_2 = new KeyMapping(
             "key.abilityeffects.special_ability_key_2",
-            InputConstants.Type.KEYBOARD,
+            InputConstants.Type.KEYSYM,
             InputConstants.KEY_X,
             ABILITY_CATEGORY
     );
 
     public static void register() {
-        KeyMappingHelper.registerKeyMapping(SPECIAL_ABILITY_KEYBIND_1);
-        KeyMappingHelper.registerKeyMapping(SPECIAL_ABILITY_KEYBIND_2);
+        KeyBindingHelper.registerKeyBinding(SPECIAL_ABILITY_KEYBIND_1);
+        KeyBindingHelper.registerKeyBinding(SPECIAL_ABILITY_KEYBIND_2);
     }
 }

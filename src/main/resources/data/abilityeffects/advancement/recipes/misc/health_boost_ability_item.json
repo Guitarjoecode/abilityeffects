@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "abilityeffects:health_boost_ability_item"
+        "recipe": "abilityeffects:health_boost_ability_item"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

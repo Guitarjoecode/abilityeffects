@@ -35,7 +35,7 @@ public class CrafterBlockMixin {
             Optional<RecipeHolder<CraftingRecipe>> recipe = CrafterBlock.getPotentialResults(level, input);
 
             if (recipe.isPresent()) {
-                ItemStack results = recipe.get().value().assemble(input);
+                ItemStack results = recipe.get().value().assemble(input, level.registryAccess());
                 if (results.isEmpty()) return;
 
                 Item item = results.getItem();

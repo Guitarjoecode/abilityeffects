@@ -23,23 +23,23 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class ServerBoundPackets {
     public static void registerPackets(PayloadTypeRegistry<RegistryFriendlyByteBuf> registry) {
-        PayloadTypeRegistry.serverboundPlay().register(
+        PayloadTypeRegistry.playC2S().register(
                 AbilityPayloadC2S.TYPE,
                 AbilityPayloadC2S.STREAM_CODEC
         );
-        PayloadTypeRegistry.serverboundPlay().register(
+        PayloadTypeRegistry.playC2S().register(
                 RequestPlayerCoordsPayloadC2S.TYPE,
                 RequestPlayerCoordsPayloadC2S.STREAM_CODEC
         );
-        PayloadTypeRegistry.clientboundPlay().register(
+        PayloadTypeRegistry.playS2C().register(
                 SyncAbilitiesPayloadS2C.TYPE,
                 SyncAbilitiesPayloadS2C.STREAM_CODEC
         );
-        PayloadTypeRegistry.clientboundPlay().register(
+        PayloadTypeRegistry.playS2C().register(
                 OpenCraftableScreenPayloadS2C.TYPE,
                 OpenCraftableScreenPayloadS2C.STREAM_CODEC
         );
-        PayloadTypeRegistry.clientboundPlay().register(
+        PayloadTypeRegistry.playS2C().register(
                 SyncTimesCraftedPayloadS2C.TYPE,
                 SyncTimesCraftedPayloadS2C.STREAM_CODEC
         );

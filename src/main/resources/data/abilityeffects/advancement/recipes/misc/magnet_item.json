@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "abilityeffects:magnet_item"
+        "recipe": "abilityeffects:magnet_item"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

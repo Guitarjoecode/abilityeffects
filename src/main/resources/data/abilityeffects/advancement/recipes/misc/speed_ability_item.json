@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "abilityeffects:speed_ability_item"
+        "recipe": "abilityeffects:speed_ability_item"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

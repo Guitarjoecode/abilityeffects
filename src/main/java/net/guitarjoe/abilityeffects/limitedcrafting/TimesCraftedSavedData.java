@@ -21,7 +21,7 @@ public class TimesCraftedSavedData extends SavedData {
     );
 
     public static final SavedDataType<TimesCraftedSavedData> TYPE = new SavedDataType<>(
-            Identifier.fromNamespaceAndPath(AbilityEffects.MOD_ID, "times_crafted"),
+            AbilityEffects.MOD_ID + "_times_crafted",
             TimesCraftedSavedData::new,
             CODEC,
             DataFixTypes.LEVEL

@@ -45,7 +45,7 @@ public class AbilityEffects implements ModInitializer {
 				SingletonArgumentInfo.contextFree(AbilityArgument::ability)
 		);
 
-		ServerBoundPackets.registerPackets(PayloadTypeRegistry.serverboundPlay());
+		ServerBoundPackets.registerPackets(PayloadTypeRegistry.playC2S());
 		RidableEnderDragonRegister.registerEntity();
 		AbilityRecipeBookCategories.init();
 
