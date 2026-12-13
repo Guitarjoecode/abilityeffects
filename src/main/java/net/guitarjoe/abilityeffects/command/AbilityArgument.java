@@ -14,12 +14,14 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
+import java.util.Collections;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Supplier;
 
 public class AbilityArgument implements ArgumentType<Ability> {
+    public static Supplier<Set<Ability>> clientAbilitiesSupplier = Collections::emptySet;
 
     private static final DynamicCommandExceptionType ERROR_UNKNOWN_ABILITY = new DynamicCommandExceptionType(
             name -> Component.translatable("ability.abilityeffects.not_found", name)
@@ -52,16 +54,16 @@ public class AbilityArgument implements ArgumentType<Ability> {
     public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
         if (context.getSource() instanceof CommandSourceStack sourceStack) {
             ServerPlayer serverPlayer = sourceStack.getPlayer();
-
             if (serverPlayer != null) {
                 Set<Ability> activeAbilities = serverPlayer.getAttachedOrCreate(
                         AttachmentTypes.ACTIVE_ABILITIES,
                         HashSet::new
                 );
-
-                List<String> names = activeAbilities.stream().map(Ability::getName).toList();
-                return SharedSuggestionProvider.suggest(names, builder);
+                return SharedSuggestionProvider.suggest(activeAbilities.stream().map(Ability::getName), builder);
             }
+        } else if (context.getSource() instanceof SharedSuggestionProvider) {
+            Set<Ability> activeAbilities = clientAbilitiesSupplier.get();
+            return SharedSuggestionProvider.suggest(activeAbilities.stream().map(Ability::getName), builder);
         }
 
         return builder.buildFuture();
