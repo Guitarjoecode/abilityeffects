@@ -12,6 +12,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -21,7 +22,7 @@ public class AttachmentTypes {
     private static final Codec<Ability> ABILITY_CODEC = Codec.stringResolver(Ability::getName, AbilityHandler::fromName);
     private static final StreamCodec<ByteBuf, Ability> ABILITY_STREAM_CODEC = ByteBufCodecs.stringUtf8(32767).map(AbilityHandler::fromName, Ability::getName);
 
-    public static final Codec<Set<Ability>> ABILITIES_CODEC = ABILITY_CODEC.listOf().xmap(HashSet::new, java.util.ArrayList::new);
+    public static final Codec<Set<Ability>> ABILITIES_CODEC = ABILITY_CODEC.listOf().xmap(HashSet::new, ArrayList::new);
     public static final StreamCodec<ByteBuf, Set<Ability>> ABILITIES_STREAM_CODEC = ABILITY_STREAM_CODEC.apply(ByteBufCodecs.collection(HashSet::new));
 
     public static final Codec<Map<Ability, Integer>> COOLDOWN_CODEC = Codec.unboundedMap(ABILITY_CODEC, Codec.INT).xmap(HashMap::new, HashMap::new);
